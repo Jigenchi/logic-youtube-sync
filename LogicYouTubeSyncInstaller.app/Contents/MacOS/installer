@@ -1,0 +1,49 @@
+#!/bin/bash
+
+dlg() {
+  osascript -e "display dialog \"$1\" with title \"Logic YouTube Sync\" buttons {\"$2\"} default button 1"
+}
+
+dlg2() {
+  osascript -e "display dialog \"$1\" with title \"Logic YouTube Sync\" buttons {\"キャンセル\", \"$2\"} default button 2" 2>/dev/null
+  [ $? -ne 0 ] && exit 0
+}
+
+# ようこそ
+dlg2 "Logic YouTube Sync セットアップへようこそ。\n\n5つのステップで設定します。「次へ」を押して進んでください。" "次へ"
+
+# 1. BlackHole
+if ls /Library/Audio/Plug-Ins/HAL/ 2>/dev/null | grep -qi blackhole; then
+  dlg "ステップ 1/5\n\nBlackHoleはインストール済みです。" "次へ"
+else
+  dlg2 "ステップ 1/5\n\nBlackHoleが見つかりません。\n公式サイトを開きます。64chをダウンロードしてインストールしてください。\n\nインストールが終わったら「次へ」を押してください。" "サイトを開く"
+  open "https://existential.audio/blackhole/"
+  dlg "BlackHoleのインストールが終わったら「次へ」を押してください。" "次へ"
+fi
+
+# 2. IAC
+if system_profiler SPMIDIDataType 2>/dev/null | grep -qi "IAC"; then
+  dlg "ステップ 2/5\n\nIACドライバは有効です。" "次へ"
+else
+  dlg2 "ステップ 2/5\n\nIACドライバを有効にします。\nAudio MIDI設定を開きます。\n\nウィンドウ > MIDIスタジオを表示 から、IACドライバをダブルクリックし、「装置はオンラインです」にチェックを入れてください。" "設定を開く"
+  open -a "Audio MIDI Setup"
+  dlg "チェックを入れ終わったら「次へ」を押してください。" "次へ"
+fi
+
+# 3. 出力
+dlg2 "ステップ 3/5\n\nMacのサウンド出力をBlackHoleに切り替えます。\nシステム設定を開きます。\n\n出力で「BlackHole 64ch」を選んでください。" "設定を開く"
+open "x-apple.systempreferences:com.apple.Sound-Settings.extension"
+dlg "選び終わったら「次へ」を押してください。" "次へ"
+
+# 4. Aggregate
+dlg2 "ステップ 4/5\n\nAggregate Deviceを作ります。\nAudio MIDI設定を開きます。\n\n左下の「＋」→「Aggregate Deviceを作成」を選び、オーディオインターフェースを先に、BlackHole 64chを後にチェックしてください。" "設定を開く"
+open -a "Audio MIDI Setup"
+dlg "作り終わったら「次へ」を押してください。" "次へ"
+
+# 5. 拡張機能
+dlg2 "ステップ 5/5\n\nChrome拡張機能を入れます。\nChrome Web Storeを開きます。\n\n「Chromeに追加」を押してください。" "ストアを開く"
+open "https://chromewebstore.google.com/"
+dlg "追加が終わったら「次へ」を押してください。" "次へ"
+
+# 完了
+dlg "セットアップ完了\n\n最後にLogic Proで設定してください。\n\n設定 > オーディオ：入力＝Aggregate Device、出力＝オーディオインターフェース\nプロジェクト設定 > 同期 > MIDI：送信先＝IACドライバ バス1、「クロック」にチェック\nYouTube用トラック：入力＝Input 3-4、Iボタンをオレンジ\nボーカル用トラック：入力＝Input 1、Iボタンをオレンジ\n\nChromeでYouTube動画を開き、拡張機能の「連動ON」を押して、Logicでスペースキーを押すと連動します。" "完了"
