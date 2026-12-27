@@ -7,7 +7,8 @@ Logic Proの再生・停止に、Chromeで開いたYouTube動画を連動させ�
 
 導入手順を案内するインストーラーを用意しています。
 
-1. このページの「Code」→「Download ZIP」でダウンロード
+1. 次のURLから logic-youtube-sync.zip をダウンロード
+   https://github.com/Jigenchi/logic-youtube-sync/releases/download/v1.0.0/logic-youtube-sync.zip
 2. ZIPを展開し、`LogicYouTubeSyncInstaller.app` を右クリック →「開く」
 3. 「次へ」を押して10ステップ進める
 
