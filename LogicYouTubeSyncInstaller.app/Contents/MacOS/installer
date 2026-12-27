@@ -10,40 +10,55 @@ dlg2() {
 }
 
 # ようこそ
-dlg2 "Logic YouTube Sync セットアップへようこそ。\n\n5つのステップで設定します。「次へ」を押して進んでください。" "次へ"
+dlg2 "Logic YouTube Sync セットアップへようこそ。\n\n導入手順PDFの順番で、10ステップで設定します。「次へ」を押して進んでください。" "次へ"
 
 # 1. BlackHole
 if ls /Library/Audio/Plug-Ins/HAL/ 2>/dev/null | grep -qi blackhole; then
-  dlg "ステップ 1/5\n\nBlackHoleはインストール済みです。" "次へ"
+  dlg "ステップ 1/10\n\nBlackHoleはインストール済みです。" "次へ"
 else
-  dlg2 "ステップ 1/5\n\nBlackHoleが見つかりません。\n公式サイトを開きます。64chをダウンロードしてインストールしてください。\n\nインストールが終わったら「次へ」を押してください。" "サイトを開く"
+  dlg2 "ステップ 1/10\n\nBlackHoleが見つかりません。\n公式サイトを開きます。2chと64chがある場合は64chをダウンロードしてインストールしてください。\n\nインストールが終わったら「次へ」を押してください。" "サイトを開く"
   open "https://existential.audio/blackhole/"
   dlg "BlackHoleのインストールが終わったら「次へ」を押してください。" "次へ"
 fi
 
-# 2. IAC
+# 2. Mac出力
+dlg2 "ステップ 2/10\n\nMacのサウンド出力をBlackHoleにします。\nシステム設定を開きます。\n\n出力で「BlackHole 64ch」を選んでください。" "設定を開く"
+open "x-apple.systempreferences:com.apple.Sound-Settings.extension"
+dlg "選び終わったら「次へ」を押してください。" "次へ"
+
+# 3. Aggregate Device
+dlg2 "ステップ 3/10\n\n「Audio MIDI設定」でAggregate Deviceを作ります。\n\n左下の「＋」→「Aggregate Deviceを作成」を選び、お使いのオーディオインターフェースとBlackHole 64chにチェックしてください。\n\n※オーディオインターフェースを先にチェックしてください。順番が逆だとマイクの入力番号が変わります。" "設定を開く"
+open -a "Audio MIDI Setup"
+dlg "作り終わったら「次へ」を押してください。" "次へ"
+
+# 4. IAC
 if system_profiler SPMIDIDataType 2>/dev/null | grep -qi "IAC"; then
-  dlg "ステップ 2/5\n\nIACドライバは有効です。" "次へ"
+  dlg "ステップ 4/10\n\nIACドライバは有効です。" "次へ"
 else
-  dlg2 "ステップ 2/5\n\nIACドライバを有効にします。\nAudio MIDI設定を開きます。\n\nウィンドウ > MIDIスタジオを表示 から、IACドライバをダブルクリックし、「装置はオンラインです」にチェックを入れてください。" "設定を開く"
+  dlg2 "ステップ 4/10\n\nIACドライバを有効にします。\nAudio MIDI設定を開きます。\n\nウィンドウ > MIDIスタジオを表示 から、IACドライバをダブルクリックし、「装置はオンラインです」にチェックを入れてください。" "設定を開く"
   open -a "Audio MIDI Setup"
   dlg "チェックを入れ終わったら「次へ」を押してください。" "次へ"
 fi
 
-# 3. 出力
-dlg2 "ステップ 3/5\n\nMacのサウンド出力をBlackHoleに切り替えます。\nシステム設定を開きます。\n\n出力で「BlackHole 64ch」を選んでください。" "設定を開く"
-open "x-apple.systempreferences:com.apple.Sound-Settings.extension"
-dlg "選び終わったら「次へ」を押してください。" "次へ"
-
-# 4. Aggregate
-dlg2 "ステップ 4/5\n\nAggregate Deviceを作ります。\nAudio MIDI設定を開きます。\n\n左下の「＋」→「Aggregate Deviceを作成」を選び、オーディオインターフェースを先に、BlackHole 64chを後にチェックしてください。" "設定を開く"
-open -a "Audio MIDI Setup"
-dlg "作り終わったら「次へ」を押してください。" "次へ"
-
 # 5. 拡張機能
-dlg2 "ステップ 5/5\n\nChrome拡張機能を入れます。\nChrome Web Storeを開きます。\n\n「Chromeに追加」を押してください。" "ストアを開く"
+dlg2 "ステップ 5/10\n\nChrome拡張機能を入れます。\nChrome Web Storeを開きます。\n\n「Chromeに追加」を押してください。" "ストアを開く"
 open "https://chromewebstore.google.com/"
 dlg "追加が終わったら「次へ」を押してください。" "次へ"
 
+# 6. Logicオーディオ設定
+dlg "ステップ 6/10\n\nここからはLogic Proの設定です。\n\nLogic「設定 > オーディオ」\n入力＝Aggregate Device\n出力＝お使いのオーディオインターフェース（ヘッドホン）\n\n設定したら「次へ」を押してください。" "次へ"
+
+# 7. Logic同期設定
+dlg "ステップ 7/10\n\nLogic「ファイル > プロジェクト設定 > 同期 > MIDI」\n\n送信先＝IACドライバ バス1\n「クロック」にチェック、ディレイ＝-200\n\n設定したら「次へ」を押してください。" "次へ"
+
+# 8. ビート用トラック
+dlg "ステップ 8/10\n\nビート用トラック（YouTube）を作ります。\n\n入力「In 3-4」、「I」ボタンをオレンジ色\nAudio FXにAuto-Key（Mono）\n\n作ったら「次へ」を押してください。" "次へ"
+
+# 9. マイク用トラック
+dlg "ステップ 9/10\n\nマイク用トラック（Vocal）を追加します。\n\n入力Input 1か2、「I」ボタンをオレンジ色\nAudio FXにAuto-Tune Pro（Mono）\n\n完成形：Vocal＝Input 1＋Auto-Tune、YouTube＝Input 3＋Auto-Key\n\n作ったら「次へ」を押してください。" "次へ"
+
+# 10. 連動ON
+dlg "ステップ 10/10\n\nChromeでYouTube動画を開き、右上のツールバーでロゴを押し「連動ON」を押してください（緑になればON）。\n\nLogicでスペースキーを押すと連動して再生します。5秒以上流してAuto-KeyのキーとBPMを確認し、「Send to Auto-Tune」を押してください。" "完了"
+
 # 完了
-dlg "セットアップ完了\n\n最後にLogic Proで設定してください。\n\n設定 > オーディオ：入力＝Aggregate Device、出力＝オーディオインターフェース\nプロジェクト設定 > 同期 > MIDI：送信先＝IACドライバ バス1、「クロック」にチェック\nYouTube用トラック：入力＝Input 3-4、Iボタンをオレンジ\nボーカル用トラック：入力＝Input 1、Iボタンをオレンジ\n\nChromeでYouTube動画を開き、拡張機能の「連動ON」を押して、Logicでスペースキーを押すと連動します。" "完了"
+dlg "セットアップ完了\n\nLogicでスペースキーを押すと、YouTubeが連動して再生します。止めると止まります。\n途中から再生すれば、曲も同じ位置から始まります。" "閉じる"
