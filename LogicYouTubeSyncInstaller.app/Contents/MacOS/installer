@@ -10,7 +10,7 @@ dlg2() {
 }
 
 # ようこそ
-dlg2 "Logic YouTube Sync セットアップへようこそ。\n\n導入手順PDFの順番で、10ステップで設定します。「次へ」を押して進んでください。" "次へ"
+dlg2 "Logic YouTube Sync セットアップへようこそ。\n\n10ステップで設定します。「次へ」を押して進んでください。" "次へ"
 
 # 1. BlackHole
 if ls /Library/Audio/Plug-Ins/HAL/ 2>/dev/null | grep -qi blackhole; then
